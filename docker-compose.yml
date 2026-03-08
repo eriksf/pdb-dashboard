@@ -1,0 +1,11 @@
+---
+services:
+  dash-frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: pdb_dash_frontend
+    ports:
+      - "8050:8050"
+    volumes:
+      - ./pdb_files:/app/pdb_files

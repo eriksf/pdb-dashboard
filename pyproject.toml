@@ -1,0 +1,31 @@
+[project]
+name = "pdb-dash"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "biopython>=1.86",
+    "dash-bio>=1.0.2",
+    "dash-bootstrap-components>=2.0.4",
+    "dash[cloud]>=4.0.0",
+    "gunicorn>=25.1.0",
+    "pandas>=3.0.1",
+]
+
+[tool.ruff]
+exclude = [
+    ".git",
+    ".ruff_cache",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    ".venv",
+    "redis-data"
+]
+line-length = 300
+
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+fixable = ["ALL"]
+unfixable = ["F401"]
