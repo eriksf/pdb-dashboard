@@ -5,7 +5,7 @@ import dash_bio as dashbio
 import dash_bootstrap_components as dbc
 import plotly.express as px
 from Bio.PDB import PDBList, PDBParser, parse_pdb_header
-from dash import Dash, Input, Output, State, callback, dcc, html
+from dash import Dash, Input, Output, State, callback, ctx, dcc, html
 from dash_bio.utils import PdbParser as DashPdbParser
 from dash_bio.utils import create_mol3d_style
 
@@ -30,7 +30,10 @@ app.layout = dbc.Container([
                 value='4HHB',
                 className="mb-2"
             ),
-            dbc.Button("Load Structure", id='load-button', color="primary", className="w-100"),
+            dbc.Row([
+                dbc.Col(dbc.Button("Load Structure", id='load-button', color="primary"), width="auto"),
+                dbc.Col(dbc.Button("Reset", id='reset-button', color="danger"), width="auto"),
+            ], className="g-2"),
             html.Div(id='status-message', className="mt-3")
         ], width=2),
 
@@ -64,10 +67,12 @@ app.layout = dbc.Container([
      Output('amino-acid-histogram', 'style'),
      Output('status-message', 'children')],
     Input('load-button', 'n_clicks'),
+    Input('reset-button', 'n_clicks'),
     State('pdb-input', 'value'),
     prevent_initial_call=True
 )
-def load_molecule(n_clicks, pdb_id):
+def load_molecule(load_clicks, reset_clicks, pdb_id):
+
     if not pdb_id:
         return (
             html.Div("Please enter a valid PDB ID.", className="text-center text-muted mt-5"),
@@ -75,6 +80,15 @@ def load_molecule(n_clicks, pdb_id):
             {},
             {'display': 'none'},
             dbc.Alert("Please enter a PDB ID.", color="warning")
+        )
+
+    if ctx.triggered_id == 'reset-button' or not pdb_id:
+        return (
+            html.Div("Enter a PDB ID and click 'Load Structure' to view the molecule.", className="text-center text-muted mt-5"),
+            html.Div("Header information will appear here.", className="text-center text-muted mt-5"),
+            {},
+            {'display': 'none'},
+            None
         )
 
     try:
